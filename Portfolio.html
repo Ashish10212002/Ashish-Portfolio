@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashish Patel - Java Full-Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Cool Neutrals (Slate, Gray, with Indigo as an accent) -->
+    <!-- Application Structure Plan: A single-page portfolio with a sticky navigation bar for smooth scrolling to key sections (Skills, Projects, Experience). The structure prioritizes a strong first impression with a hero section, followed by visually organized skills, an interactive tabbed interface for projects to allow focused exploration, and a timeline for experience. This user-flow guides recruiters from a high-level summary to deep-dive project details efficiently. -->
+    <!-- Visualization & Content Choices: 1. Skills: Presented as a categorized grid using HTML/Tailwind for quick scanning, which is better than a simple table. 2. Projects: A tabbed interface (HTML/JS) is used instead of a long list. Goal: Organize & Compare. Interaction: Clicking a project tab reveals its details, preventing information overload and allowing recruiters to focus on one achievement at a time. 3. Certifications/Training: A vertical timeline (HTML/Tailwind) is used to show career progression. Goal: Show Change/Growth. Justification: These interactive, structured elements are more engaging and readable than a static document. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.2s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #4f46e5;
+            transition: width 0.3s;
+        }
+        .nav-link.active, .nav-link:hover {
+            color: #4f46e5;
+        }
+        .nav-link.active::after, .nav-link:hover::after {
+            width: 100%;
+        }
+        .project-tab.active {
+            background-color: #4f46e5;
+            color: white;
+        }
+        .project-content {
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-xl font-bold text-slate-800">Ashish Patel</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#skills" class="nav-link font-medium text-slate-600">Skills</a>
+                <a href="#projects" class="nav-link font-medium text-slate-600">Projects</a>
+                <a href="#experience" class="nav-link font-medium text-slate-600">Experience</a>
+                <a href="#education" class="nav-link font-medium text-slate-600">Education</a>
+            </div>
+            <a href="mailto:patelap0108@gmail.com" class="hidden md:inline-block bg-indigo-600 text-white font-medium py-2 px-4 rounded-lg hover:bg-indigo-700 transition">Contact Me</a>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6">
+        <section id="home" class="py-20 md:py-32 text-center">
+            <h1 class="text-4xl md:text-7xl font-extrabold text-slate-800 tracking-tight">Ashish Patel</h1>
+            <p class="mt-2 text-2xl md:text-4xl font-semibold text-indigo-600">Java Full-Stack Developer</p>
+            <p class="mt-6 max-w-3xl mx-auto text-lg text-slate-600">
+                MCA candidate and Java Web Developer with a strong foundation in Core Java, Spring Boot, and RESTful APIs. Experienced in full-stack development (React, 
+MySQL) and basic AWS deployment. Passionate about scalable web solutions and continuous learning.
+            </p>
+            <div class="mt-8 flex justify-center gap-4">
+                <a href="#projects" class="bg-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-indigo-700 transition shadow-md">View My Work</a>
+                <a href="https://www.linkedin.com/in/ashish-patel-8a3666277/" target="_blank" class="bg-white text-slate-700 font-semibold py-3 px-6 rounded-lg hover:bg-slate-100 transition border border-slate-300 shadow-md">LinkedIn Profile</a>
+            </div>
+        </section>
+
+        <section id="skills" class="py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800">Technical Skills</h2>
+                <p class="mt-3 text-lg text-slate-600">A snapshot of my technical toolkit.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                    <h3 class="text-xl font-semibold text-slate-800 mb-3">Java Ecosystem</h3>
+                    <ul class="space-y-2 text-slate-600">
+                        <li>Java/J2EE</li>
+                        <li>Spring Boot</li>
+                        <li>Maven & JUnit</li>
+                        <li>Core OOP Principles</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                    <h3 class="text-xl font-semibold text-slate-800 mb-3">API & Data</h3>
+                    <ul class="space-y-2 text-slate-600">
+                        <li>RESTful APIs</li>
+                        <li>Microservices (Foundational)</li>
+                        <li>MySQL</li>
+                        <li>SQL</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                    <h3 class="text-xl font-semibold text-slate-800 mb-3">Cloud & Workflow</h3>
+                    <ul class="space-y-2 text-slate-600">
+                        <li>Deployment/AWS (Basics)</li>
+                        <li>Git/GitHub</li>
+                        <li>Agile Workflow</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                    <h3 class="text-xl font-semibold text-slate-800 mb-3">Frontend</h3>
+                    <ul class="space-y-2 text-slate-600">
+                        <li>React</li>
+                        <li>JavaScript</li>
+                        <li>HTML & CSS</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800">Core Projects & Achievements</h2>
+                <p class="mt-3 text-lg text-slate-600">Click on a project to see the details.</p>
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <div class="flex justify-center border-b border-slate-300 mb-6">
+                    <button class="project-tab active flex-1 py-3 px-4 font-semibold text-slate-600 transition" data-target="project-1">E-commerce App</button>
+                    <button class="project-tab flex-1 py-3 px-4 font-semibold text-slate-600 transition" data-target="project-2">Smart Inventory</button>
+                    <button class="project-tab flex-1 py-3 px-4 font-semibold text-slate-600 transition" data-target="project-3">Service Marketplace</button>
+                </div>
+                <div id="project-details" class="bg-white p-8 rounded-lg shadow-md border border-slate-200">
+                    <div id="project-1" class="project-content">
+                        <h3 class="text-2xl font-bold text-slate-800">E-commerce Web Application</h3>
+                        <p class="text-sm font-medium text-slate-500 mt-1">Stack: Java, Spring Boot, MySQL, RESTful APIs, React</p>
+                        <ul class="mt-4 list-disc list-inside space-y-3 text-slate-700">
+                            <li>Architected a complete Java and Spring Boot backend, processing sandboxed payments with a <strong class="text-indigo-600">99% success rate</strong> via secure RESTful APIs.</li>
+                            <li>Developed the administrative dashboard logic for product and order management, improving data manipulation efficiency by <strong class="text-indigo-600">40%</strong> and demonstrating strong full-stack capability.</li>
+                        </ul>
+                    </div>
+                    <div id="project-2" class="project-content hidden opacity-0 transform -translate-x-4">
+                        <h3 class="text-2xl font-bold text-slate-800">Smart Inventory & Vegetable Market Platform</h3>
+                        <p class="text-sm font-medium text-slate-500 mt-1">Stack: Java, Spring Boot, MySQL, Scalable Web Applications</p>
+                        <ul class="mt-4 list-disc list-inside space-y-3 text-slate-700">
+                            <li>Engineered a Scalable Web Application using Spring Boot and MySQL capable of handling <strong class="text-indigo-600">1000+ simultaneous product listings</strong> and vendor transactions.</li>
+                            <li>Optimized robust RESTful APIs and Database (MySQL) queries, reducing inventory reconciliation time by <strong class="text-indigo-600">30%</strong>.</li>
+                        </ul>
+                    </div>
+                    <div id="project-3" class="project-content hidden opacity-0 transform -translate-x-4">
+                        <h3 class="text-2xl font-bold text-slate-800">Local Service Finder / Task Marketplace</h3>
+                        <p class="text-sm font-medium text-slate-500 mt-1">Stack: Java, Spring Boot, Microservices, Agile</p>
+                        <ul class="mt-4 list-disc list-inside space-y-3 text-slate-700">
+                            <li>Built the core logic using Java and Spring Boot, leveraging Microservices principles to decouple components and manage over <strong class="text-indigo-600">50 simulated service bookings</strong>.</li>
+                            <li>Executed an Agile workflow and integrated user-facing features (like provider rating) via the Spring Boot service layer, ensuring system reliability.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="py-20">
+            <div class="text-center mb-12">
+                 <h2 class="text-3xl md:text-4xl font-bold text-slate-800">Certifications & Training</h2>
+                 <p class="mt-3 text-lg text-slate-600">My journey of continuous learning and development.</p>
+            </div>
+            <div class="relative max-w-2xl mx-auto">
+                <div class="absolute left-1/2 w-0.5 h-full bg-slate-300 transform -translate-x-1/2"></div>
+                <div class="relative mt-8">
+                     <div class="mb-12 flex items-center w-full">
+                        <div class="w-1/2"></div>
+                        <div class="absolute w-6 h-6 rounded-full bg-indigo-600 z-10 left-1/2 transform -translate-x-1/2 border-4 border-white"></div>
+                        <div class="w-1/2 pl-8">
+                             <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200">
+                                <h3 class="font-bold text-slate-800">AWS APAC Solutions Architecture Virtual Experience</h3>
+                                <p class="text-sm text-slate-500 mb-2">Forage</p>
+                                <p class="text-slate-600">Designed a simulated cloud solution achieving a <strong class="font-semibold">25% cost optimization</strong> compared to baseline models using EC2, S3, and RDS principles.</p>
+                             </div>
+                        </div>
+                     </div>
+                     <div class="mb-8 flex justify-end items-center w-full">
+                        <div class="w-1/2 pr-8 text-right">
+                             <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200">
+                                <h3 class="font-bold text-slate-800">Java Full Stack Development Course</h3>
+                                <p class="text-sm text-slate-500 mb-2">Comprehensive Training</p>
+                                <p class="text-slate-600">Completed training covering Java, Spring Boot, MySQL, and foundational React technologies.</p>
+                             </div>
+                        </div>
+                        <div class="absolute w-6 h-6 rounded-full bg-indigo-600 z-10 left-1/2 transform -translate-x-1/2 border-4 border-white"></div>
+                        <div class="w-1/2"></div>
+                     </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="py-20 bg-slate-100 -mx-6 px-6">
+            <div class="text-center mb-12">
+                 <h2 class="text-3xl md:text-4xl font-bold text-slate-800">Education</h2>
+            </div>
+            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 text-center">
+                 <div>
+                    <h3 class="text-xl font-semibold text-slate-800">Shree Krishna University, Chhatarpur</h3>
+                    <p class="text-slate-600 mt-1">Master of Computer Applications (MCA), Expected 2026</p>
+                    <p class="text-slate-600">Bachelor of Computer Applications (BCA), 7.5 CGPA, 2020-2023</p>
+                 </div>
+                 <div>
+                    <h3 class="text-xl font-semibold text-slate-800">Little Angel Higher Secondary School</h3>
+                    <p class="text-slate-600 mt-1">12th Grade - 78%</p>
+                 </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-800 text-slate-300 py-12">
+        <div class="container mx-auto px-6 text-center">
+             <h3 class="text-2xl font-bold text-white">Get In Touch</h3>
+             <p class="mt-4 max-w-md mx-auto">I'm currently open to new opportunities. Feel free to reach out via email or connect with me on social media.</p>
+             <div class="mt-6">
+                <a href="mailto:patelap0108@gmail.com" class="text-indigo-400 font-semibold text-lg hover:text-indigo-300 transition">patelap0108@gmail.com</a>
+             </div>
+             <div class="mt-6 flex justify-center gap-6">
+                <a href="https://www.linkedin.com/in/ashish-patel-8a3666277/" target="_blank" class="hover:text-indigo-400 transition">LinkedIn</a>
+                <a href="https://www.google.com/search?q=your-github-url" target="_blank" class="hover:text-indigo-400 transition">GitHub</a>
+             </div>
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const projectTabs = document.querySelectorAll('.project-tab');
+            const projectContents = document.querySelectorAll('.project-content');
+
+            projectTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const targetId = tab.dataset.target;
+
+                    projectTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    projectContents.forEach(content => {
+                        if (content.id === targetId) {
+                            content.classList.remove('hidden', 'opacity-0', 'transform', '-translate-x-4');
+                        } else {
+                            content.classList.add('hidden', 'opacity-0', 'transform', '-translate-x-4');
+                        }
+                    });
+                });
+            });
+            
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.5
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
